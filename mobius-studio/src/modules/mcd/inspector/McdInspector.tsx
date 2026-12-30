@@ -345,7 +345,7 @@ export function McdInspector({
                                             }
                                             style={deleteIconBtnStyle}
                                         >
-                                            <i className="ti ti-x"></i>
+                                            <i className="ti ti-trash"></i>
                                         </button>
                                     </div>
 
@@ -639,6 +639,33 @@ export function McdInspector({
                                 </div>
                             );
                         })}
+                        <button
+                            onClick={() =>
+                                onUpdateEntity(selectedEntity.id, (ent) => ({
+                                    ...ent,
+                                    attributes: [
+                                        ...ent.attributes,
+                                        {
+                                            id: `attr_${uid()}`,
+                                            name: `champ_${ent.attributes.length + 1}`,
+                                            alias: "",
+                                            type: "VARCHAR(255)",
+                                            length: 255,
+                                            isPrimaryKey: false,
+                                            isNullable: true,
+                                            isUnique: false,
+                                            isAutoIncrement: false,
+                                            isUnsigned: false,
+                                            defaultValue: "",
+                                            checkExpression: "",
+                                        },
+                                    ],
+                                }))
+                            }
+                            style={primaryBigBtnStyle}
+                        >
+                            + Attribut
+                        </button>
                     </div>
                 </>
             )}
@@ -991,7 +1018,7 @@ export function McdInspector({
                         return { ...c, entityIds: sources, targetEntityId: c.targetEntityId === id ? undefined : c.targetEntityId };
                     });
 
-                // ---- Contrainte inter-associations ----
+                //  Contrainte inter-associations
                 const operator: InterAssociationOperator = cif.operator ?? "X";
                 const chosenAssocs = resolveInterAssociations(cif, associations);
                 const common = chosenAssocs.length >= 2 ? commonEntityIds(chosenAssocs) : [];
@@ -1068,7 +1095,7 @@ export function McdInspector({
                         {cif.kind === "CIF_SPECIALISATION" &&
                             hint("Obsolète : réglez X / T / XT directement sur l'héritage (rond d'héritage), ou changez le type de cette contrainte.", true)}
 
-                        {/* ---------- CIF sur association ---------- */}
+                        {/* CIF sur association */}
                         {cif.kind === "CIF_UNICITE" && (
                             <>
                                 {hint("Pointillé vers l'association, traits pleins vers les entités sources, flèche vers l'entité cible. Sur le canvas : cliquez l'association, puis cliquez une entité 1 fois = source, 2 fois = cible, 3 fois = retirer.")}
@@ -1266,7 +1293,7 @@ export function McdInspector({
                 );
             })()}
 
-            {/* ======================== COMMENTAIRE ======================== */}
+            {/*  COMMENTAIRE */}
             {selectedComment && (
                 <div style={{ ...sectionCardStyle, display: "flex", flexDirection: "column", gap: 12 }}>
                     <div>
@@ -1319,11 +1346,21 @@ const sectionCardStyle: CSSProperties = {
     padding: 10,
     borderRadius: 8,
     background: "#18181b",
-    border: "1px solid #27272a",
 };
 
 const primarySmallBtnStyle: CSSProperties = {
     padding: "4px 10px",
+    borderRadius: 6,
+    border: "none",
+    background: "#2563eb",
+    color: "#fff",
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+};
+
+const primaryBigBtnStyle: CSSProperties = {
+    padding: "8px 10px",
     borderRadius: 6,
     border: "none",
     background: "#2563eb",
@@ -1343,7 +1380,7 @@ const deleteIconBtnStyle: CSSProperties = {
     cursor: "pointer",
     display: "grid",
     placeItems: "center",
-    fontSize: 12,
+    fontSize: 14,
     flexShrink: 0,
 };
 
