@@ -1,0 +1,217 @@
+:root {
+    --bg: #18181b;
+    --bg-card: #222226;
+    --bg-card-hover: #2a2a30;
+    --border: #3f3f46;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+}
+
+.prof-page {
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+}
+
+.prof-pp {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.prof-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.prof-panel {
+    width: 100%;
+    max-width: 900px;
+    padding: 3.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.prof-header {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.prof-pp-container {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prof-title {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.15;
+}
+
+.prof-email {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+.prof-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2.5rem 0;
+    opacity: 0.6;
+}
+
+.prof-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.prof-app-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 1.4rem 1.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.prof-app-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.prof-app-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.prof-app-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.prof-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.35rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.prof-app-card:hover {
+    background: var(--bg-card-hover);
+    border-color: #71717a;
+}
+
+.prof-app-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.prof-app-arrow {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.prof-app-card:hover .prof-app-arrow {
+    color: var(--text-main);
+    transform: translateX(3px);
+}
+
+.prof-footer {
+    margin-top: 1.75rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.prof-logout-btn:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: var(--danger-bg);
+}
+
+.prof-app-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+    .prof-panel {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .prof-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .prof-apps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prof-footer {
+        justify-content: stretch;
+    }
+
+    .prof-logout-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
