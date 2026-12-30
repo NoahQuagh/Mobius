@@ -45,7 +45,6 @@ export function StudioHomePage() {
         navigate(`${basePath}/${uuid}`);
     };
 
-
     useEffect(() => {
         if (editingUuid && renameInputRef.current) {
             renameInputRef.current.focus();

@@ -45,10 +45,14 @@ export function StudioHeader({
                                  isAvatar = true,
                                  rightOffset = 0,
                              }: StudioHeaderProps) {
-    const { user, logout } = useAuth();
+    const { user } = useAuth();
     const cdnBaseUrl = (import.meta.env.VITE_CDN_URL ?? "/cdn").replace(/\/$/, "");
 
     const formattedTime = formatSavedTime(lastSavedAt);
+
+    const handleProfile = () => {
+        location.href = '/auth/profile'
+    }
 
     const fullName = user
         ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email
@@ -153,9 +157,9 @@ export function StudioHeader({
 
                     <button
                         type="button"
-                        onClick={() => logout()}
+                        onClick={() => handleProfile()}
                         style={logoutBtnStyle}
-                        title="Se déconnecter"
+                        title="Revenir au profil"
                     >
                         <i className="ti ti-logout" style={{ fontSize: 15 }} />
                     </button>

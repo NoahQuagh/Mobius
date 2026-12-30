@@ -32,13 +32,17 @@ const handleTogether = () => {
   location.href = '/project'
 }
 
+const handleIndex = () => {
+  location.href = '/'
+}
+
 const handleLogout = async () => {
   await authStore.logout()
   await router.replace('/')
 }
 
 const avatarUrl = computed(() => {
-  const path = user.value?.avatarFileName+'f'
+  const path = user.value?.avatarFileName
   if (!path) return null
 
   if (/^https?:\/\//.test(path)) return path
@@ -58,6 +62,7 @@ const userName = computed(() => {
 </script>
 
 <template>
+  <button type="button" class="prof-btn-back" @click="handleIndex()"><i class="ti ti-arrow-left"></i>Retour</button>
   <main class="prof-page">
     <section class="prof-panel">
       <div class="prof-header">

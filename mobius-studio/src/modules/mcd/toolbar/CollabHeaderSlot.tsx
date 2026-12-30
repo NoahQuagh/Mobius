@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import type { CollaboratorMember } from "@/components/diagram-engine/useCollaborativeDiagram";
 import { CustomAvatar } from "@/components/ui/CustomAvatar.tsx";
-import { useAuth } from "@/context/AuthContext.tsx";
 
 interface CollabHeaderSlotProps {
     members: CollaboratorMember[];
@@ -10,8 +9,11 @@ interface CollabHeaderSlotProps {
 }
 
 export function CollabHeaderSlot({ members, onOpenShare }: CollabHeaderSlotProps) {
-    const { logout } = useAuth();
     const cdnBaseUrl = (import.meta.env.VITE_CDN_URL ?? "/cdn").replace(/\/$/, "");
+
+    const handleProfile = () => {
+        location.href="/auth/profile";
+    }
 
     return (
         <div
@@ -89,9 +91,9 @@ export function CollabHeaderSlot({ members, onOpenShare }: CollabHeaderSlotProps
 
             <button
                 type="button"
-                onClick={() => logout()}
+                onClick={() => handleProfile()}
                 style={logoutBtnStyle}
-                title="Se déconnecter"
+                title="Revenir au profil"
             >
                 <i className="ti ti-logout" style={{ fontSize: 15 }} />
             </button>
