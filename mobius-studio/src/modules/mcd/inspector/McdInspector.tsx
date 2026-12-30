@@ -698,22 +698,6 @@ export function McdInspector({
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <span style={{ ...labelStyle, marginBottom: 0 }}>Liens & Cardinalités</span>
-                            {entities.length > 0 && (
-                                <button
-                                    onClick={() =>
-                                        onUpdateAssociation(selectedAssoc.id, (a) => ({
-                                            ...a,
-                                            links: [
-                                                ...a.links,
-                                                { id: `link_${uid()}`, entityId: entities[0].id, cardinality: "0,n", isRelativeId: false },
-                                            ],
-                                        }))
-                                    }
-                                    style={primarySmallBtnStyle}
-                                >
-                                    + Lien
-                                </button>
-                            )}
                         </div>
 
                         {selectedAssoc.links.map((link) => (
@@ -777,7 +761,7 @@ export function McdInspector({
                                         }
                                         style={deleteIconBtnStyle}
                                     >
-                                        ✕
+                                        <i className="ti ti-trash"></i>
                                     </button>
                                 </div>
 
@@ -800,32 +784,26 @@ export function McdInspector({
                                 )}
                             </div>
                         ))}
+                        <button
+                            onClick={() =>
+                                onUpdateAssociation(selectedAssoc.id, (a) => ({
+                                    ...a,
+                                    links: [
+                                        ...a.links,
+                                        { id: `link_${uid()}`, entityId: entities[0].id, cardinality: "0,n", isRelativeId: false },
+                                    ],
+                                }))
+                            }
+                            style={primaryBigBtnStyle}
+                        >
+                            + Lien
+                        </button>
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                             <span style={{ ...labelStyle, marginBottom: 0 }}>Attributs portés</span>
-                            <button
-                                onClick={() =>
-                                    onUpdateAssociation(selectedAssoc.id, (a) => ({
-                                        ...a,
-                                        attributes: [
-                                            ...a.attributes,
-                                            {
-                                                id: `attr_${uid()}`,
-                                                name: `prop_${a.attributes.length + 1}`,
-                                                alias: "",
-                                                type: "INT",
-                                                isPrimaryKey: false,
-                                                isNullable: false,
-                                            },
-                                        ],
-                                    }))
-                                }
-                                style={primarySmallBtnStyle}
-                            >
-                                + Attribut
-                            </button>
+
                         </div>
 
                         {selectedAssoc.attributes.map((attr: McdAttribute) => (
@@ -883,7 +861,7 @@ export function McdInspector({
                                         }
                                         style={deleteIconBtnStyle}
                                     >
-                                        ✕
+                                        <i className={"ti ti-trash"}></i>
                                     </button>
                                 </div>
                                 <DebouncedInput
@@ -897,10 +875,31 @@ export function McdInspector({
                                             ),
                                         }))
                                     }
-                                    style={{ ...inputStyle, fontSize: 11, padding: "4px 7px", color: "#93c5fd" }}
+                                    style={{ ...inputStyle, fontSize: 11, padding: "7px 7px", color: "#93c5fd" }}
                                 />
                             </div>
                         ))}
+                        <button
+                            onClick={() =>
+                                onUpdateAssociation(selectedAssoc.id, (a) => ({
+                                    ...a,
+                                    attributes: [
+                                        ...a.attributes,
+                                        {
+                                            id: `attr_${uid()}`,
+                                            name: `prop_${a.attributes.length + 1}`,
+                                            alias: "",
+                                            type: "INT",
+                                            isPrimaryKey: false,
+                                            isNullable: false,
+                                        },
+                                    ],
+                                }))
+                            }
+                            style={primaryBigBtnStyle}
+                        >
+                            + Attribut
+                        </button>
                     </div>
                 </>
             )}
@@ -941,9 +940,9 @@ export function McdInspector({
                             }
                             style={inputStyle}
                         >
-                            <option value="XT">XT — Partition</option>
-                            <option value="X">X — Disjonction</option>
-                            <option value="T">T — Totalité</option>
+                            <option value="XT">XT - Partition</option>
+                            <option value="X">X - Disjonction</option>
+                            <option value="T">T - Totalité</option>
                             <option value="NONE">Aucune contrainte</option>
                         </select>
                     </div>
@@ -960,37 +959,9 @@ export function McdInspector({
                             }
                             style={inputStyle}
                         >
-                            <option value="JOINED">Table par classe (PK/FK héritée)</option>
+                            <option value="JOINED">Table par classe (recommandé)</option>
                             <option value="SINGLE_TABLE">Table unique (avec colonne dtype)</option>
                         </select>
-                    </div>
-
-                    <div>
-                        <label style={labelStyle}>Entités Filles</label>
-                        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                            {entities
-                                .filter((ent) => ent.id !== selectedInheritance.parentId)
-                                .map((ent) => {
-                                    const isChild = selectedInheritance.childIds.includes(ent.id);
-                                    return (
-                                        <label key={ent.id} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
-                                            <input
-                                                type="checkbox"
-                                                checked={isChild}
-                                                onChange={(e) =>
-                                                    onUpdateInheritance(selectedInheritance.id, (inh) => ({
-                                                        ...inh,
-                                                        childIds: e.target.checked
-                                                            ? [...inh.childIds, ent.id]
-                                                            : inh.childIds.filter((id) => id !== ent.id),
-                                                    }))
-                                                }
-                                            />
-                                            {ent.name}
-                                        </label>
-                                    );
-                                })}
-                        </div>
                     </div>
                 </div>
             )}
@@ -1093,13 +1064,11 @@ export function McdInspector({
                         </div>
 
                         {cif.kind === "CIF_SPECIALISATION" &&
-                            hint("Obsolète : réglez X / T / XT directement sur l'héritage (rond d'héritage), ou changez le type de cette contrainte.", true)}
+                            hint("Obsolète : réglez X / T / XT directement sur l'héritage, ou changez le type de cette contrainte.", true)}
 
                         {/* CIF sur association */}
                         {cif.kind === "CIF_UNICITE" && (
                             <>
-                                {hint("Pointillé vers l'association, traits pleins vers les entités sources, flèche vers l'entité cible. Sur le canvas : cliquez l'association, puis cliquez une entité 1 fois = source, 2 fois = cible, 3 fois = retirer.")}
-
                                 <div>
                                     <label style={labelStyle}>Association (trait pointillé)</label>
                                     <select
@@ -1109,7 +1078,7 @@ export function McdInspector({
                                         }
                                         style={inputStyle}
                                     >
-                                        <option value="">— choisir une association —</option>
+                                        <option value="">choisir une association</option>
                                         {associations.map((a) => (
                                             <option key={a.id} value={a.id}>
                                                 {a.name}
@@ -1131,8 +1100,8 @@ export function McdInspector({
                                                         style={{ ...inputStyle, width: 170 }}
                                                     >
                                                         <option value="none">Non utilisée</option>
-                                                        <option value="source">Source (trait plein)</option>
-                                                        <option value="target">Cible (flèche)</option>
+                                                        <option value="source">Source</option>
+                                                        <option value="target">Cible</option>
                                                     </select>
                                                 </div>
                                             ))}
@@ -1144,7 +1113,7 @@ export function McdInspector({
                             </>
                         )}
 
-                        {/* ---------- Contrainte inter-associations ---------- */}
+                        {/* Contrainte inter-associations */}
                         {cif.kind === "CIF_INTER_RELATION" && (
                             <>
                                 <div>
@@ -1184,7 +1153,7 @@ export function McdInspector({
                                         </div>
                                     </div>
                                 ) : (
-                                    (["Association source", "Association cible (flèche)"] as const).map((label, idx) => {
+                                    (["Association source", "Association cible"] as const).map((label, idx) => {
                                         const otherId = cif.associationIds[idx === 0 ? 1 : 0] ?? "";
                                         return (
                                             <div key={label}>
@@ -1210,7 +1179,7 @@ export function McdInspector({
                                                     }
                                                     style={inputStyle}
                                                 >
-                                                    <option value="">— choisir —</option>
+                                                    <option value="">choisir</option>
                                                     {associations.map((a) => (
                                                         <option key={a.id} value={a.id} disabled={a.id === otherId}>
                                                             {a.name}
@@ -1224,9 +1193,9 @@ export function McdInspector({
 
                                 {chosenAssocs.length >= 2 && (
                                     <div>
-                                        <label style={labelStyle}>Portée (entités communes, traits pointillés)</label>
+                                        <label style={labelStyle}>Portée</label>
                                         {common.length === 0 ? (
-                                            hint("Ces associations n'ont aucune entité en commun : la contrainte n'a pas de sens.", true)
+                                            hint("Ces associations n'ont aucune entité en commun.", true)
                                         ) : (
                                             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                                                 {common.map((id) => {
@@ -1266,7 +1235,6 @@ export function McdInspector({
                                                         </label>
                                                     );
                                                 })}
-                                                {hint("Cas n°1 du cours : cochez Personne seule pour « même dans des cours différents », Personne + Cours pour « dans le même cours ».")}
                                             </div>
                                         )}
                                     </div>
@@ -1275,7 +1243,7 @@ export function McdInspector({
                                 {cardinalityConflict && hint(cardinalityConflict, true)}
 
                                 {chosenAssocs.length < 2 &&
-                                    hint("Reliez au moins deux associations (cases ci-dessus, ou cliquez-les sur le canvas).", true)}
+                                    hint("Reliez au moins deux associations", true)}
                             </>
                         )}
 
