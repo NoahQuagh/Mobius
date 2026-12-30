@@ -42,10 +42,14 @@ export function McdAssocNode({
                 transition: isDragging ? "none" : "left 45ms linear, top 45ms linear",
             }}
         >
-            <div style={{ fontWeight: 700, fontSize: 13, color: "var(--color-text-node-assos)" }}>{association.name}</div>
+            <div style={{ fontWeight: 700, fontSize: 13, color: "var(--color-text-node-assos)" }}>
+                {association.name}
+            </div>
             {association.attributes.length > 0 && (
                 <div style={{ marginTop: 4, borderTop: "1px solid var(--color-text-node-assos)", paddingTop: 4, fontSize: 11, color: "var(--color-text-node-assos)" }}>
-                    {association.attributes.map((a) => a.name).join(", ")}
+                    {association.attributes.map((a, index) => (
+                        <div key={a.id ?? index}>{a.name}</div>
+                    ))}
                 </div>
             )}
         </div>
