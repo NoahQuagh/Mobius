@@ -38,6 +38,7 @@ import { OpenDiagramModal } from "../../components/ui/modal/openDiagramModal";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { ShareDiagramModal } from "../../components/ui/modal/ShareDiagramModal.tsx";
+import { SettingsDiagramModal } from "../../components/ui/modal/SettingsDiagramModal";
 import { studioToast } from "../../components/ui/ToastManager";
 
 export interface McdEditorProps {
@@ -55,6 +56,7 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
     const [mldViewport, setMldViewport] = useState<DiagramViewport>({ pan: { x: 0, y: 0 }, zoom: 1 });
     const [isOpenModalOpen, setIsOpenModalOpen] = useState(false);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+    const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
     const [roomUuid, setRoomUuid] = useState<string | null>(null);
 
     const { user } = useAuth();
@@ -68,7 +70,7 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
             roomId: roomUuid,
             userId: currentUserId,
             userName: currentUserName,
-            userAvatar: user?.avatarFileName,
+            userAvatar: user?.avatarFileName ?? undefined,
             userColor: "#3b82f6",
             maxEditors: 10,
         });
@@ -159,8 +161,6 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
             linking.setAssocSession(null);
             if (view) setCanvasView(view);
             if (clearUrl) {
-                // NB : on ne remet PAS lastLoadedUuidRef à null ici (sinon l'ancien diagramme est rechargé
-                // tant que l'URL n'a pas basculé) ; il est réinitialisé quand diagramUuid devient null.
                 navigate("/mcd", { replace: true });
             }
         },
@@ -208,8 +208,6 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
         const cifMap = byKind("cif");
         const comMap = byKind("comment");
 
-        // ⚠ On ne copie QUE x / y : l'update contient aussi { kind, id } et un spread complet
-        // écrasait `kind` des CIF ("CIF_UNICITE" -> "cif"), ce qui faisait planter McdCifNode.
         const pos = (u: { x: number; y: number }) => ({ x: u.x, y: u.y });
 
         updateDiagram((prev) => ({
@@ -431,7 +429,6 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
 
     const mldTables = compileMcdToMld(diagram, mldPositions);
     const cifNotes = translateCifs(diagram, mldTables, dialect);
-    // Les CIF (unicité / inter-associations) sont ajoutées à la suite du script : ALTER TABLE ... UNIQUE / CHECK
     const sqlOutput = generateSqlFromMcd(diagram, dialect, mldPositions) + generateCifSql(diagram, mldTables, dialect);
 
     const handleDownloadSql = () => {
@@ -484,6 +481,8 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
             else setMldViewport({ pan: { x: 0, y: 0 }, zoom: 1 });
         },
         onChangeDialect: setDialect,
+        onOpenShareModal: () => setIsShareModalOpen(true),
+        onOpenSettingsModal: () => setIsSettingsModalOpen(true),
     });
 
     useEffect(() => {
@@ -761,6 +760,47 @@ export function McdEditor({ diagramUuid = null, onDiagramMetaChange }: McdEditor
                 diagramUuid={persistence.diagramUuid}
                 members={members}
                 onClose={() => setIsShareModalOpen(false)}
+            />
+
+            <SettingsDiagramModal<SqlDialect>
+                isOpen={isSettingsModalOpen}
+                onClose={() => setIsSettingsModalOpen(false)}
+                diagramUuid={persistence.diagramUuid}
+                values={{
+                    title: activeCartouche.title,
+                    author: activeCartouche.author,
+                    version: activeCartouche.version,
+                    description: activeCartouche.description,
+                    cartoucheVisible: activeCartouche.visible,
+                }}
+                onSave={(v) =>
+                    updateDiagram((prev) => ({
+                        ...prev,
+                        mldCartouche: {
+                            ...(prev.mldCartouche ?? DEFAULT_CARTOUCHE),
+                            title: v.title,
+                            author: v.author,
+                            version: v.version,
+                            description: v.description,
+                            visible: v.cartoucheVisible,
+                        },
+                    }))
+                }
+                dialect={dialect}
+                dialectOptions={[
+                    { value: "mysql", label: "MySQL / MariaDB" },
+                    { value: "postgresql", label: "PostgreSQL" },
+                ]}
+                onDialectChange={setDialect}
+                isPublic={persistence.isPublic}
+                isSaving={persistence.isSaving}
+                onTogglePublic={persistence.handleToggleSharePublic}
+                stats={{
+                    entities: diagram.entities.length,
+                    associations: diagram.associations.length,
+                    inheritances: (diagram.inheritances ?? []).length,
+                    cifs: (diagram.cifs ?? []).length,
+                }}
             />
         </>
     );

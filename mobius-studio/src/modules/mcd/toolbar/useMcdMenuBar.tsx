@@ -32,7 +32,9 @@ interface UseMcdMenuBarParams {
     onToggleSqlPanel: () => void;
     onToggleCartouche: () => void;
     onResetZoom: () => void;
+    onOpenShareModal: () => void;
     onChangeDialect: (dialect: SqlDialect) => void;
+    onOpenSettingsModal: () => void;
 }
 
 export function useMcdMenuBar(params: UseMcdMenuBarParams): MenuBarCategory[] {
@@ -44,6 +46,7 @@ export function useMcdMenuBar(params: UseMcdMenuBarParams): MenuBarCategory[] {
                 { id: "new", label: "Nouveau", icon: "ti ti-file-plus", onClick: params.onResetDiagram },
                 { id: "save", label: "Enregistrer", icon: "ti ti-device-floppy", onClick: params.onSaveDiagram },
                 { id: "open", label: "Ouvrir", icon: "ti ti-cloud-down", onClick: params.onOpenModal },
+                { id: "share", label: "Partager", icon: "ti ti-share", onClick: params.onOpenShareModal },
                 { type: "separator" },
                 {
                     type: "submenu",
@@ -210,7 +213,20 @@ export function useMcdMenuBar(params: UseMcdMenuBarParams): MenuBarCategory[] {
                             onClick: null },
                     ],
                 },
+                { id: "diagram_settings", label: "Réglage du diagramme", icon: "ti ti-settings-2", onClick: params.onOpenSettingsModal },
             ],
         },
+        {
+            id :"help",
+            label:"Aide",
+            items :[
+                { id: "help_mobius", label: "Aide Mobius Studio", icon: "ti ti-help", onClick: null },
+                { id: "help_upgrade", label: "Améliorer Mobius Studio", icon: "ti ti-message-exclamation", onClick: null },
+                { id: "report_bug", label: "Signaler un bug", icon: "ti ti-alert-hexagon", onClick: null },
+                { type: "separator" },
+                { id: "rc", label: "Règles de confidentialité", icon: "ti ti-message-2", onClick: null },
+                { id: "cgu", label: "Conditions d'utilisation", icon: "ti ti-message-2", onClick: null },
+            ]
+        }
     ];
 }

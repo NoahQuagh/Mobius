@@ -69,7 +69,7 @@ export function CollabHeaderSlot({ members, onOpenShare }: CollabHeaderSlotProps
                 style={{
                     height: 34,
                     padding: "0 14px",
-                    borderRadius: 999,
+                    borderRadius: 8,
                     border: "none",
                     background: "#2563eb",
                     color: "#fff",
