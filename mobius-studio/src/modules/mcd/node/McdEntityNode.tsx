@@ -30,7 +30,7 @@ export function McdEntityNode({
                 position: "absolute",
                 left: entity.x,
                 top: entity.y,
-                width: 210,
+                minWidth: 210,
                 borderRadius: 8,
                 background: "var(--bg-node-entity)",
                 border: `2px ${isSelected ? "dashed" : "solid"} ${isLinkSource ? "var(--select-border-color-node-linked)" : isSelected ? "var(--select-border-color-node)" : "var(--border-color-node-entity)"}`,
