@@ -11,6 +11,7 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -23,10 +24,11 @@ const MIME_TYPES = {
 };
 
 function serveRootStaticFile(pathname, res) {
-  // On n'autorise que la racine (index.html) et les assets du dossier /shared/ (et /assets/ si tu ajoutes tes vidéos)
   let relativePath = null;
   if (pathname === '/') {
     relativePath = 'index.html';
+  } else if (pathname === '/doc' || pathname === '/doc.html') {
+    relativePath = 'shared/docs/doc.html';
   } else if (pathname.startsWith('/shared/') || pathname.startsWith('/assets/')) {
     relativePath = pathname.slice(1);
   } else {

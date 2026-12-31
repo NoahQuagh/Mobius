@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mobius App</title>
     <link rel="stylesheet" href="shared/style/styleindex.css">
+  <link rel="stylesheet" href="shared/style/footer.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <meta name="description"
           content="Mobius réunit Project (gestion de projet), Studio (diagrammes) et Quark (plugin IntelliJ pour les design patterns).">
@@ -168,23 +169,14 @@
         <h2>Prêt à essayer Mobius ?</h2>
         <p class="sub" style="margin-inline:auto">Créez votre compte et accédez à tous les outils.</p>
         <div class="cta" style="margin:0">
-            <a class="btn primary" href="/auth/">
+            <a class="btn primary" href="/auth/register">
                 Créer un compte
                 <i class="ti ti-user"></i>
             </a>
         </div>
     </div>
 </main>
-
-<footer>
-    <div class="wrap">
-        <span>© 2026 Noah Quaghebeur — Mobius</span>
-        <span><a href="/project/">Project</a> · <a href="/studio/">Studio</a> · <a
-                href="https://github.com/NoahQuagh/Quark">Quark</a></span>
-    </div>
-</footer>
-
-<script>
+<script type="module">
     document.querySelectorAll('.media[data-src]').forEach(function (el) {
         var s = el.dataset.src;
         if (!s) return;
@@ -203,6 +195,49 @@
         el.replaceChildren(m);
         el.classList.add('filled');
     });
+    import { createFooter } from './shared/ui/footers/footer.js';
+
+    const footer = createFooter({
+      columns: [
+        {
+          title: "Raccourcis rapides",
+          links: [
+            { to: "/", label: "Accueil" },
+            { to: "/auth", label: "Connexion" },
+            { to: "/auth/register", label: "Créer un compte" },
+            { to: "/auth/profile", label: "Profil" },
+            { to: "/studio", label: "Mobius Studio" },
+            { to: "/project", label: "Mobius Project" },
+          ],
+        },
+        {
+          title: "Liens utiles",
+          links: [
+            { to: "/doc?page=help", label: "Aide" },
+            { to: "/doc?page=doc", label: "Documentation" },
+            { to: "/", label: "Signaler un bug" },
+            { to: "/", label: "Proposer une idée" },
+            { to: "/doc?page=cgu", label: "Conditions générales" },
+          ],
+        },
+        {
+          title: "Réseau",
+          links: [
+            { to: "/", label: "À propos" },
+            { to: "/", label: "FAQ" },
+            { to: "/", label: "Changelog" },
+            { to: "https://github.com/NoahQuagh/Mobius", label: "GitHub", external: true },
+            { to: "/", label: "Statut" },
+          ],
+        },
+      ],
+      brandName: "Mobius",
+      slogan: "Votre plateforme collaborative.",
+      version: "1.0.0"
+    });
+
+    document.body.appendChild(footer);
+
 </script>
 </body>
 </html>

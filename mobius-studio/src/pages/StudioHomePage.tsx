@@ -6,6 +6,8 @@ import { DiagramSelectorCards } from "@/components/ui/DiagramSelectorCards";
 import { studioToast } from "../components/ui/ToastManager";
 import { StudioHeader } from "@/components/ui/StudioHeader";
 import {OpenDiagramModal} from "@/components/ui/modal/openDiagramModal.tsx";
+import { Footer } from '@shared/ui/footers/Footer.tsx';
+
 
 interface RecentDiagram {
     id: number;
@@ -444,6 +446,39 @@ export function StudioHomePage() {
                     </aside>
                 </div>
             </main>
+            <Footer
+                columns={[
+                    {
+                        title: "Raccourcis rapides",
+                        links: [
+                            { to: "/", label: "Accueil", raw: true },
+                            { to: "/auth/profile", label: "Profil", raw: true },
+                            { to: "/studio", label: "Mobius Studio", raw: true },
+                            { to: "/project", label: "Mobius Project", raw: true },
+                        ],
+                    },
+                    {
+                        title: "Liens utiles",
+                        links: [
+                            { to: "/doc?page=help", label: "Aide", raw: true },
+                            { to: "/doc?page=doc", label: "Documentation" , raw: true},
+                            { to: "/", label: "Signaler un bug" , raw: true},
+                            { to: "/", label: "Proposer une idée" , raw: true},
+                            { to: "/doc?page=cgu", label: "Conditions générales", raw: true },
+                        ],
+                    },
+                    {
+                        title: "Réseau",
+                        links: [
+                            { to: "/", label: "À propos" , raw: true},
+                            { to: "/", label: "FAQ" , raw: true},
+                            { to: "/", label: "Changelog" , raw: true},
+                            { to: "https://github.com/NoahQuagh/Mobius", label: "GitHub", external: true, raw: true },
+                            { to: "/", label: "Statut" , raw: true},
+                        ],
+                    },
+                ]}
+            />
             <OpenDiagramModal
                 isOpen={isOpenModalOpen}
                 currentUuid={null}
@@ -454,6 +489,7 @@ export function StudioHomePage() {
                 }
             />
         </div>
+
     );
 }
 
@@ -520,6 +556,7 @@ const mainContainerStyle: CSSProperties = {
     margin: "0 auto",
     padding: "40px 24px 64px",
     flex: 1,
+    minHeight: "100vh"
 };
 
 const heroTitleStyle: CSSProperties = {

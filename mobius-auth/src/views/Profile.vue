@@ -9,6 +9,8 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { Blobatar } from '@blobatar/vue'
 import 'blobatar/motion.css'
+import  Footer  from '@shared/ui/footers/Footer.vue'
+
 
 const cdnBaseUrl = (import.meta.env.VITE_CDN_URL ?? '/cdn').replace(/\/$/, '')
 
@@ -120,4 +122,35 @@ const userName = computed(() => {
       </div>
     </section>
   </main>
+  <Footer :columns="[
+    {
+      title: 'Raccourcis rapides',
+      links: [
+        { to: '/', label: 'Accueil', raw: true },
+        { to: '/profile', label: 'Profil' },
+        { to: '/studio', label: 'Mobius Studio', raw: true },
+        { to: '/project', label: 'Mobius Project', raw: true },
+      ],
+    },
+    {
+      title: 'Liens utiles',
+      links: [
+        { to: '/doc?page=help', label: 'Aide', raw: true },
+        { to: '/doc?page=doc', label: 'Documentation', raw: true },
+        { to: '/', label: 'Signaler un bug', raw: true },
+        { to: '/', label: 'Proposer une idée', raw: true },
+        { to: '/doc?page=cgu', label: 'Conditions générales', raw: true },
+      ],
+    },
+    {
+      title: 'Réseau',
+      links: [
+        { to: '/', label: 'À propos', raw: true },
+        { to: '/', label: 'FAQ', raw: true },
+        { to: '/', label: 'Changelog', raw: true },
+        { to: 'https://github.com/NoahQuagh/Mobius', label: 'GitHub', external: true },
+        { to: '/', label: 'Statut', raw: true },
+      ],
+    },
+  ]" />
 </template>

@@ -1,0 +1,123 @@
+footer{
+    display: flex;
+    flex-direction: column;
+    background: #09090b;
+    border-top: 1px solid #27272a;
+}
+
+.footerSection div ul{
+    list-style: none
+}
+
+.footerSection{
+    display: flex;
+    justify-content: space-around;
+    height: auto;
+    padding: 2rem 4rem 2rem 4rem;
+}
+
+footer section > div:not(.footer-logo-wrap) {
+    margin: 2rem 4rem 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+footer section div h4{
+    color: #e8e7e7;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+footer section div ul,
+footer section div ul li a,
+footer section div ul li{
+    color: #71717a;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+footer section div li:hover{
+    color : #e8e7e7;
+}
+
+footer section div li a:hover{
+    color : #e8e7e7;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.separator{
+    height: 1px;
+    background: #27272a;
+    margin: 0 4rem;
+}
+
+.footerSection p{
+    margin: 0.875rem 4rem 0.875rem 4rem;
+}
+
+.footerSection2{
+    justify-content: center;
+}
+
+.footerSection p,.footerSection p a{
+    color: #71717a;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.875rem;
+}
+
+.footerSection p a:hover{
+    color: #e8e7e7;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.footer-logo-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    cursor: default;
+    user-select: none;
+}
+
+.footer-logo-wrap img{
+    object-fit: contain;
+    width: 100px;
+    height: 100px;
+}
+
+footer a {
+    text-decoration: none;
+    color: inherit;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer h4{
+    margin: 0;
+    padding: 0;
+}
+
+footer li {
+    margin: 0;
+    padding: 0;
+}
+
+p.fl-signature{
+     margin: 14px 0;
+ }

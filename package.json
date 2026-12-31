@@ -12,5 +12,13 @@
     "dev:reverb": "php mobius-back/artisan reverb:start",
     "dev:project": "npm --prefix mobius-project run dev",
     "build": "npm --prefix mobius-auth run build && npm --prefix mobius-studio run build && npm --prefix mobius-project run build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
   }
 }
