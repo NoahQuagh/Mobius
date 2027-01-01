@@ -64,9 +64,7 @@ export function StudioHeader({
 
     return (
         <header style={{ ...topBarStyle, paddingRight: effectiveRightPadding }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-
-                <div style={{height: 20, flexShrink: 0 }} />
+            <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0,padding: "0 0 0 3px" }}>
 
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                     <Link
